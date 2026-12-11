@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/}">UTEShop</a>
+
+    <div class="account" th:if="${#authorization.expression('isAuthenticated()')}"
+         th:with="img=${#authentication.principal.images}">
+
+        <!-- Avatar: neu user chua co anh thi dung anh mac dinh -->
+        <img th:src="@{${img != null and !#strings.isEmpty(img) ? img : '/images/avatar-default.png'}}"
+             alt="Avatar" width="40" height="40" class="avatar">
+
+        <!-- Full name -->
+        <strong th:text="${#authentication.principal.fullName}">Nguyễn Văn A</strong>
+        <!-- Username -->
+        <span th:text="'(' + ${#authentication.principal.username} + ')'">(nguyenvana)</span>
+        <!-- Email -->
+        <span th:text="${#authentication.principal.email}">email@gmail.com</span>
+        <!-- Role -->
+        <span class="badge" th:text="${#authentication.principal.role}">ROLE_USER</span>
+
+        <!-- Logout (POST + CSRF tu dong nho th:action) -->
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit" class="link-button">Đăng xuất</button>
+        </form>
+    </div>
+
+    <div class="account" th:unless="${#authorization.expression('isAuthenticated()')}">
+        <a th:href="@{/login}">Đăng nhập</a>
+    </div>
+</header>
+</body>
+</html>
