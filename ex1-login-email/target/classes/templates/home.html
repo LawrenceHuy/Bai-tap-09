@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <h1>Home</h1>
+    <p sec:authorize="isAuthenticated()">
+        Xin chào <strong sec:authentication="name">user</strong> —
+        quyền: <span sec:authentication="principal.authorities">ROLE_USER</span>
+    </p>
+    <p sec:authorize="!isAuthenticated()">Bạn chưa đăng nhập. <a th:href="@{/login}">Đăng nhập</a></p>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
